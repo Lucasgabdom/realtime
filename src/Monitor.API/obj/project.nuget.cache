@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "fO3qHvXqZK8=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\PSV Solutions\\OneDrive - PSV SERVIÇOS E SOLUÇÕES AUTOMATIZADAS LTDA\\Área de Trabalho\\Projetos\\monitor-sistema-realtime\\src\\Monitor.API\\Monitor.API.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\PSV Solutions\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.6\\microsoft.aspnetcore.openapi.10.0.6.nupkg.sha512",
+    "C:\\Users\\PSV Solutions\\.nuget\\packages\\microsoft.openapi\\2.0.0\\microsoft.openapi.2.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}

@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Monitor.API/Monitor.API.csproj" />
+    <Project Path="src/Monitor.Worker/Monitor.Worker.csproj" />
+  </Folder>
+</Solution>
