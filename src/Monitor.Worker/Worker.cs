@@ -14,28 +14,27 @@ public class  Worker : BackgroundService
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
-       using var cpuCounter = new PerformanceCounter("Processor", "% Processor Time", "_Total");
+        // Criamos os dois contadores FORA do loop (instanciamos uma única vez)
+        using var cpuCounter = new PerformanceCounter("Processor", "% Processor Time", "_Total");
+        using var ramCounter = new PerformanceCounter("Memory", "Available MBytes");
 
+        // Leitura inicial para o contador de CPU "aquecer"
         cpuCounter.NextValue();
 
         while (!stoppingToken.IsCancellationRequested)
         {
+            // Apenas pegamos o valor atual (operação leve)
             float cpuUsage = cpuCounter.NextValue();
-
-            //Aqui pegamos a memoria RAM disponível
-            using var ramCounter = new PerformanceCounter("Memory", "Available MBytes");
             float ramAvailable = ramCounter.NextValue();
 
-            _logger.LogInformation("CPU Usage: {CpuUsage}% | Available RAM: {RamAvailable} MB",
-                DateTimeOffset.Now,
-                cpuUsage.ToString("F2"),
-                ramAvailable);
+            // No LogInformation, o primeiro texto é o "template", os outros são os dados
+            _logger.LogInformation("Hora: {Time} | CPU: {Cpu}% | RAM: {Ram}MB",
+            DateTimeOffset.Now,   // Vai para a chave {Time}
+            cpuUsage.ToString("F2"), // Vai para a chave {Cpu}
+            ramAvailable          // Vai para a chave {Ram}
+            );
 
-
-            // Espera 2 segundos antes de coletar os dados novamente
             await Task.Delay(2000, stoppingToken);
-
-            
         }
     }
 
